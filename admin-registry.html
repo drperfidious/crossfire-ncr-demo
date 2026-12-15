@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administration | Crossfire NCR</title>
+
+    <link rel="stylesheet" href="styles/style.css">
+    <script src="scripts/signoutDropdown.js" defer></script>
+    <script type="module" src="controllers/adminRegistryPageController.js"></script>
+</head>
+<body>
+    <a class="skip-link" href="#mainContent">Skip to main content</a>
+
+    <aside class="sidebar" id="sidebar" aria-label="Sidebar navigation">
+        <div class="brand">
+            <div class="brand-copy">
+                <span class="brand-wordmark">
+                    <img src="images/Crossfire_Logo_no_bkgd.png" alt="Crossfire">
+                </span>
+                <span class="brand-sub">NCR Management Software</span>
+            </div>
+            <button class="icon-button sidebar-close" id="sidebar-close" type="button" aria-label="Close navigation">
+                <svg class="icon" aria-hidden="true"><use href="images/icons.svg#i-close"></use></svg>
+            </button>
+        </div>
+
+        <div class="sidebar-scroll">
+            <p class="nav-label">Workspace</p>
+            <nav class="nav" aria-label="Main navigation">
+                <a class="nav-link" href="index.html" data-nav="overview">
+                    <span class="nav-icon"><svg class="icon" aria-hidden="true"><use href="images/icons.svg#i-grid"></use></svg></span>
+                    <span>Overview</span>
+                </a>
+                <a class="nav-link" href="create.html" data-nav="create">
+                    <span class="nav-icon"><svg class="icon" aria-hidden="true"><use href="images/icons.svg#i-plus"></use></svg></span>
+                    <span>Create NCR</span>
+                </a>
+                <a class="nav-link" href="view.html" data-nav="all">
+                    <span class="nav-icon"><svg class="icon" aria-hidden="true"><use href="images/icons.svg#i-list"></use></svg></span>
+                    <span>All NCRs</span>
+                    <span class="nav-badge" id="nav-active-count">0</span>
+                </a>
+                <a class="nav-link" href="archive.html" data-nav="archive">
+                    <span class="nav-icon"><svg class="icon" aria-hidden="true"><use href="images/icons.svg#i-archive"></use></svg></span>
+                    <span>Archive</span>
+                </a>
+                <a class="nav-link admin-nav-link" href="admin-registry.html" data-nav="administration" aria-current="page">
+                    <span class="nav-icon"><svg class="icon" aria-hidden="true"><use href="images/icons.svg#i-user-check"></use></svg></span>
+                    <span>Administration</span>
+                </a>
+            </nav>
+
+            <p class="nav-label">Saved work</p>
+            <nav class="nav" aria-label="Drafts navigation">
+                <a class="nav-link" href="view.html?tab=drafts" data-nav="drafts">
+                    <span class="nav-icon"><svg class="icon" aria-hidden="true"><use href="images/icons.svg#i-file"></use></svg></span>
+                    <span>Drafts</span>
+                    <span class="nav-badge" id="nav-draft-count">0</span>
+                </a>
+            </nav>
+
+        </div>
+
+        <div class="dropdown user-card">
+            <span class="avatar" id="current-user-avatar" aria-hidden="true">NA</span>
+            <div class="user-info">
+                <a class="user-name" id="current-user-name" href="account.html" title="Account settings"><span class="sr-only">Account settings</span></a>
+                <div class="user-role" id="current-user-role"></div>
+            </div>
+            <button type="button" id="user-button" class="icon-button" aria-haspopup="true" aria-expanded="false" aria-label="Account menu">
+                <svg class="icon" aria-hidden="true"><use href="images/icons.svg#i-settings"></use></svg>
+            </button>
+            <ul class="dropdown-menu" id="user-menu" hidden>
+                <li><a href="account.html">Account settings</a></li>
+                <li><a href="login.html" id="logout">Logout</a></li>
+            </ul>
+        </div>
+    </aside>
+
+    <div class="sidebar-backdrop" id="sidebar-backdrop" aria-hidden="true"></div>
+
+    <div class="main">
+        <header class="topbar">
+            <button class="icon-button menu-button" id="menu-button" type="button" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">
+                <svg class="icon" aria-hidden="true"><use href="images/icons.svg#i-menu"></use></svg>
+            </button>
+            <div class="breadcrumb">Crossfire <span>/</span> <strong>Administration</strong></div>
+            <div class="topbar-actions">
+                <a class="topbar-avatar" id="topbar-avatar" href="account.html" aria-label="Account settings" title="Account settings">NA</a>
+            </div>
+        </header>
+
+        <main id="mainContent" class="page">
+            <header class="page-header">
+                <div>
+                    <p class="page-eyebrow">Administration</p>
+                    <h1 class="page-title">Employee &amp; user registry</h1>
+                    <p class="page-subtitle">Manage employees and user accounts, and generate
+                       registration codes that let new users set up their own accounts.</p>
+                </div>
+            </header>
+
+            <p id="admin-message" class="form-message" role="alert" hidden></p>
+
+            <div class="admin-tabs">
+                <div class="admin-tab-list" role="tablist" aria-label="Administration sections">
+                    <button type="button" class="admin-tab is-active" role="tab" id="tab-employees" aria-selected="true" aria-controls="panel-employees">
+                        <span class="tab-label">Employees</span>
+                    </button>
+                    <button type="button" class="admin-tab" role="tab" id="tab-codes" aria-selected="false" aria-controls="panel-codes">
+                        <span class="tab-label">Registration codes</span>
+                    </button>
+                    <button type="button" class="admin-tab" role="tab" id="tab-accounts" aria-selected="false" aria-controls="panel-accounts">
+                        <span class="tab-label">User accounts</span>
+                    </button>
+                    <button type="button" class="admin-tab" role="tab" id="tab-subscriptions" aria-selected="false" aria-controls="panel-subscriptions">
+                        <span class="tab-label">Subscriptions</span>
+                    </button>
+                    <button type="button" class="admin-tab" role="tab" id="tab-notifications" aria-selected="false" aria-controls="panel-notifications">
+                        <span class="tab-label">Notifications</span>
+                    </button>
+                </div>
+
+                <!-- Employees -->
+                <section class="admin-card admin-tab-panel is-active" role="tabpanel" id="panel-employees" aria-labelledby="tab-employees" tabindex="0">
+                    <div class="admin-card-head">
+                        <h2 id="employees-heading">Employees</h2>
+                    </div>
+                    <p class="admin-card-hint">New employees can be given a registration code so they
+                       can register themselves.</p>
+
+                    <form class="admin-inline-form" id="add-employee-form" novalidate>
+                        <span class="form-add-label">Add employee</span>
+                        <input type="text" id="add-employee-first" name="firstName" placeholder="First name" required>
+                        <input type="text" id="add-employee-middle" name="middleName" placeholder="Middle (optional)">
+                        <input type="text" id="add-employee-last" name="lastName" placeholder="Last name" required>
+                        <select id="add-employee-department" name="department" required aria-label="Department">
+                            <option value="" disabled selected>Department</option>
+                            <option value="QUALITY">Quality</option>
+                            <option value="ENGINEERING">Engineering</option>
+                            <option value="OPERATIONS">Operations</option>
+                            <option value="PROCUREMENT">Purchasing</option>
+                        </select>
+                        <input type="text" id="add-employee-id" name="id" placeholder="ID (optional)" maxlength="40">
+                        <button type="submit" class="btn btn-primary btn-sm">Add</button>
+                    </form>
+                    <p class="form-message" id="employee-status" role="status" aria-live="polite"></p>
+
+                    <table class="admin-table" id="employees-table">
+                        <thead>
+                            <tr><th>ID</th><th>Name</th><th>Department</th><th>Account</th></tr>
+                        </thead>
+                        <tbody id="employees-tbody"></tbody>
+                    </table>
+                </section>
+
+                <!-- Registration codes -->
+                <section class="admin-card admin-tab-panel" role="tabpanel" id="panel-codes" aria-labelledby="tab-codes" tabindex="0">
+                    <div class="admin-card-head">
+                        <h2 id="codes-heading">Registration codes</h2>
+                    </div>
+                    <p class="admin-card-hint">Codes are valid for 12 hours and can be used once.</p>
+
+                    <form class="admin-inline-form" id="generate-code-form" novalidate>
+                        <span class="form-add-label">Generate code</span>
+                        <select id="code-employee" required aria-label="Employee">
+                            <option value="" disabled selected>Employee</option>
+                        </select>
+                        <select id="code-role" required aria-label="Role">
+                            <option value="EMPLOYEE">Employee</option>
+                            <option value="READONLY">Read-only</option>
+                            <option value="ADMIN">Administrator</option>
+                        </select>
+                        <button type="submit" class="btn btn-primary btn-sm">Generate</button>
+                    </form>
+                    <p class="form-message" id="code-status" role="status" aria-live="polite"></p>
+
+                    <table class="admin-table" id="codes-table">
+                        <thead>
+                            <tr><th>Code</th><th>Employee</th><th>Role</th><th>Status</th><th>Expires</th><th></th></tr>
+                        </thead>
+                        <tbody id="codes-tbody"></tbody>
+                    </table>
+                </section>
+
+                <!-- User accounts -->
+                <section class="admin-card admin-tab-panel" role="tabpanel" id="panel-accounts" aria-labelledby="tab-accounts" tabindex="0">
+                    <div class="admin-card-head">
+                        <h2 id="accounts-heading">User accounts</h2>
+                    </div>
+                    <p class="admin-card-hint">View and remove user accounts.</p>
+
+                    <table class="admin-table" id="accounts-table">
+                        <thead>
+                            <tr><th>Username</th><th>Role</th><th>Department</th><th>Email</th><th></th></tr>
+                        </thead>
+                        <tbody id="accounts-tbody"></tbody>
+                    </table>
+                </section>
+
+                <!-- NCR subscriptions -->
+                <section class="admin-card admin-tab-panel" role="tabpanel" id="panel-subscriptions" aria-labelledby="tab-subscriptions" tabindex="0">
+                    <div class="admin-card-head">
+                        <h2 id="subscriptions-heading">NCR subscriptions</h2>
+                    </div>
+                    <p class="admin-card-hint">Users subscribed to NCR updates. An NCR's creator is
+                       subscribed automatically when it is created; anyone else subscribes with
+                       the Watch button on the NCR.</p>
+
+                    <table class="admin-table" id="subscriptions-table">
+                        <thead>
+                            <tr><th>User</th><th>NCR</th><th>Source</th><th>Created</th><th></th></tr>
+                        </thead>
+                        <tbody id="subscriptions-tbody"></tbody>
+                    </table>
+                </section>
+
+                <!-- Notifications -->
+                <section class="admin-card admin-tab-panel" role="tabpanel" id="panel-notifications" aria-labelledby="tab-notifications" tabindex="0">
+                    <div class="admin-card-head">
+                        <h2 id="notifications-heading">Notifications</h2>
+                    </div>
+                    <p class="admin-card-hint">Every notification event the system has fired, newest first.</p>
+
+                    <table class="admin-table" id="notifications-table">
+                        <thead>
+                            <tr><th>Created</th><th>NCR</th><th>Event</th><th>Recipients</th><th>Message</th></tr>
+                        </thead>
+                        <tbody id="notifications-tbody"></tbody>
+                    </table>
+                </section>
+            </div>
+        </main>
+
+        <footer class="site-footer">
+            <p>&copy; 2026 Crossfire NCR by A4R Visuals</p>
+        </footer>
+    </div>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulated Email Log | Crossfire NCR</title>
+
+    <link rel="stylesheet" href="styles/style.css">
+    <script type="module" src="controllers/emailLogPageController.js"></script>
+</head>
+<body>
+    <main class="page email-log-page">
+        <header class="page-header email-log-header">
+            <div>
+                <p class="page-eyebrow">Development tool</p>
+                <h1 class="page-title">Simulated email log</h1>
+                <p class="page-subtitle">A record of the emails Crossfire would have sent. No email is actually delivered.</p>
+            </div>
+            <a class="btn btn-primary" href="index.html">Back to overview</a>
+        </header>
+
+        <p id="email-log-message" class="load-error" role="alert" hidden></p>
+
+        <section class="email-log-panel" aria-labelledby="email-log-heading">
+            <header class="email-log-panel-head">
+                <div>
+                    <h2 id="email-log-heading">Simulated messages</h2>
+                    <p id="email-log-summary" class="email-log-summary">0 simulated emails</p>
+                </div>
+                <span class="email-log-status">SIMULATED</span>
+            </header>
+
+            <div id="email-log-list" class="email-log-list"></div>
+        </section>
+    </main>
+</body>
+</html>

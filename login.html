@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles/style.css">
+    <script type="module" src="controllers/loginPageController.js"></script>
+    <title>Login | Crossfire</title>
+</head>
+<body>
+    <header>
+        <img src="images/Crossfire_Logo_no_bkgd.png" alt="Crossfire Logo" height="32">
+    </header>
+    <main>
+      <section class="login-card">
+        <h2>Sign in</h2>
+        <p>Use your Crossfire account to continue.</p>
+        <p class="required-note">Fields marked with <span class="required-star" aria-hidden="true">*</span><span class="sr-only">an asterisk</span> are required.</p>
+        <form id="login-form">
+          <label for="username">Username:</label>
+          <input
+            type="text"
+            id="username"
+            name="username"
+            autocomplete="username"
+            required
+          >
+          <label for="password">Password:</label>
+          <input
+            type="password"
+            id="password"
+            name="password"
+            maxlength="55"
+            autocomplete="current-password"
+            required
+          >
+
+          <div class="login-error" id="login-error" role="alert"></div>
+
+          <button type="submit" id="login">Sign in</button>
+          </form>
+          <p class="register-back"><a href="register.html">Don't have an account? Register</a></p>
+          <!-- quick log in for demo purposes -->
+          <section class="quick-login" aria-labelledby="quick-login-heading">
+              <h2 id="quick-login-heading">Quick login (demo)</h2>
+              <p>Click to fill in a test account, then press Sign in.</p>
+              <div class="quick-login-actions" id="quick-login-actions"></div>
+          </section>
+          
+          <div class="login-extra">
+            <button type="button" id="login-guest" class="login-guest-btn">
+              Login as Guest (read only)
+            </button>
+            <label class="demo-mode-label demo-mode-label-center">
+              <input type="checkbox" id="demo-mode-checkbox">
+              <span>Demo mode — enable quick-fill buttons</span>
+            </label>
+          </div>
+       </section>
+
+      <section class="dev-section login-dev" aria-labelledby="dev-heading">
+        <h2 id="dev-heading">Development Section</h2>
+        <p>Seed sample data to use the prototype on a fresh machine.</p>
+        <div class="dev-actions">
+          <button type="button" id="btn-seed">Load Seed Data</button>
+          <button type="button" id="btn-seed-employees">Seed Employees</button>
+          <button type="button" id="btn-seed-accounts">Seed Accounts</button>
+          <button type="button" id="btn-seed-ncrs">Seed NCRs</button>
+          <button type="button" id="btn-seed-drafts">Seed Drafts</button>
+          <button type="button" id="btn-seed-notifications">Seed Notifications</button>
+          <button type="button" id="btn-seed-registration-codes">Seed Registration Codes</button>
+          <button type="button" id="btn-unseed">Unload Seed Data</button>
+          <button type="button" id="btn-clear-all" class="unsaved-leave">Clear All Data</button>
+        </div>
+        <div class="dev-status" id="status" role="status" aria-live="polite">Waiting for an action...</div>
+      </section>
+    </main>
+    <footer>&copy; 2026 Crossfire NCR by A4R Visuals</footer>
+  </body>
+</html>

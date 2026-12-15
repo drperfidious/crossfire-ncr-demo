@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inspect NCR | Crossfire NCR</title>
+
+    <link rel="stylesheet" href="styles/style.css">
+    <script src="scripts/signoutDropdown.js" defer></script>
+    <script type="module" src="controllers/inspectPageController.js"></script>
+</head>
+<body>
+    <a class="skip-link" href="#mainContent">Skip to main content</a>
+
+    <aside class="sidebar" id="sidebar" aria-label="Sidebar navigation">
+        <div class="brand">
+            <div class="brand-copy">
+                <span class="brand-wordmark">
+                    <img src="images/Crossfire_Logo_no_bkgd.png" alt="Crossfire">
+                </span>
+                <span class="brand-sub">NCR Management Software</span>
+            </div>
+            <button class="icon-button sidebar-close" id="sidebar-close" type="button" aria-label="Close navigation">
+                <svg class="icon" aria-hidden="true"><use href="images/icons.svg#i-close"></use></svg>
+            </button>
+        </div>
+
+        <div class="sidebar-scroll">
+            <p class="nav-label">Workspace</p>
+            <nav class="nav" aria-label="Main navigation">
+                <a class="nav-link" href="index.html" data-nav="overview">
+                    <span class="nav-icon"><svg class="icon" aria-hidden="true"><use href="images/icons.svg#i-grid"></use></svg></span>
+                    <span>Overview</span>
+                </a>
+                <a class="nav-link" href="create.html" data-nav="create">
+                    <span class="nav-icon"><svg class="icon" aria-hidden="true"><use href="images/icons.svg#i-plus"></use></svg></span>
+                    <span>Create NCR</span>
+                </a>
+                <a class="nav-link" href="view.html" data-nav="all" aria-current="page">
+                    <span class="nav-icon"><svg class="icon" aria-hidden="true"><use href="images/icons.svg#i-list"></use></svg></span>
+                    <span>All NCRs</span>
+                    <span class="nav-badge" id="nav-active-count">0</span>
+                </a>
+                <a class="nav-link" href="archive.html" data-nav="archive">
+                    <span class="nav-icon"><svg class="icon" aria-hidden="true"><use href="images/icons.svg#i-archive"></use></svg></span>
+                    <span>Archive</span>
+                </a>
+                <a class="nav-link admin-nav-link" href="admin-registry.html" data-nav="administration" hidden>
+                    <span class="nav-icon"><svg class="icon" aria-hidden="true"><use href="images/icons.svg#i-user-check"></use></svg></span>
+                    <span>Administration</span>
+                </a>
+            </nav>
+
+            <p class="nav-label">Saved work</p>
+            <nav class="nav" aria-label="Drafts navigation">
+                <a class="nav-link" href="view.html?tab=drafts" data-nav="drafts">
+                    <span class="nav-icon"><svg class="icon" aria-hidden="true"><use href="images/icons.svg#i-file"></use></svg></span>
+                    <span>Drafts</span>
+                    <span class="nav-badge" id="nav-draft-count">0</span>
+                </a>
+            </nav>
+        </div>
+
+        <div class="dropdown user-card">
+            <span class="avatar" id="current-user-avatar" aria-hidden="true">NA</span>
+            <div class="user-info">
+                <a class="user-name" id="current-user-name" href="account.html" title="Account settings"><span class="sr-only">Account settings</span></a>
+                <div class="user-role" id="current-user-role"></div>
+            </div>
+            <button type="button" id="user-button" class="icon-button" aria-haspopup="true" aria-expanded="false" aria-label="Account menu">
+                <svg class="icon" aria-hidden="true"><use href="images/icons.svg#i-settings"></use></svg>
+            </button>
+            <ul class="dropdown-menu" id="user-menu" hidden>
+                <li><a href="account.html">Account settings</a></li>
+                <li><a href="login.html" id="logout">Logout</a></li>
+            </ul>
+        </div>
+    </aside>
+
+    <div class="sidebar-backdrop" id="sidebar-backdrop" aria-hidden="true"></div>
+
+    <div class="main">
+        <header class="topbar">
+            <button class="icon-button menu-button" id="menu-button" type="button" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">
+                <svg class="icon" aria-hidden="true"><use href="images/icons.svg#i-menu"></use></svg>
+            </button>
+            <div class="breadcrumb">Crossfire <span>/</span> <strong>NCR Details</strong></div>
+            <div class="topbar-actions">
+                <label class="role-preview" id="preview-wrap" hidden>
+                    <span>Preview as</span>
+                    <select id="preview-department">
+                        <option value="QUALITY">Quality</option>
+                        <option value="ENGINEERING">Engineering</option>
+                        <option value="PROCUREMENT">Purchasing</option>
+                        <option value="OPERATIONS">Operations</option>
+                    </select>
+                </label>
+                <a class="topbar-avatar" id="topbar-avatar" href="account.html" aria-label="Account settings" title="Account settings">NA</a>
+            </div>
+        </header>
+
+        <main id="mainContent" class="page inspect-page">
+            <header class="page-header">
+                <div>
+                    <p class="page-eyebrow">Read-only record</p>
+                    <h1 class="page-title">NCR Details</h1>
+                    <p class="page-subtitle">Document view of the selected non-conformance report.</p>
+                </div>
+            </header>
+
+            <p id="inspectMessage" class="load-error" role="alert"></p>
+
+            <div class="document-preview">
+                <article class="document-page" aria-label="NCR document page 1">
+                    <section id="document-meta" class="document-meta" aria-label="Document information"></section>
+
+                    <header class="document-record-head">
+                        <div class="document-record-identity">
+                            <p class="document-record-label" id="documentRecordLabel"></p>
+                            <div class="document-record-number-line">
+                                <span class="document-record-field-label">NCR NO.</span>
+                                <h2 class="document-record-number" id="documentNcrNumber">NCR</h2>
+                            </div>
+                            <p class="document-record-item" id="documentItem"></p>
+                        </div>
+                        <div class="document-record-status">
+                            <div class="document-stage-line">
+                                <span class="document-record-field-label">STAGE:</span>
+                                <span class="document-stage-pill" id="documentStage">—</span>
+                            </div>
+                            <span class="document-record-owner" id="documentOwner"></span>
+                        </div>
+                    </header>
+
+                    <div id="ncrDetailsPageOne" class="inspect-sections"></div>
+
+                    <footer class="document-page-footer">
+                        <span class="document-footer-doc"></span>
+                        <span class="document-footer-page" data-page="1"></span>
+                    </footer>
+                </article>
+
+                <article class="document-page" aria-label="NCR document page 2">
+                    <header class="document-continuation">
+                        <span id="documentContinuationTitle"></span>
+                        <span id="documentContinuationNumber">NCR</span>
+                    </header>
+
+                    <div id="ncrDetailsPageTwo" class="inspect-sections"></div>
+
+                    <footer class="document-page-footer">
+                        <span class="document-footer-doc"></span>
+                        <span class="document-footer-page" data-page="2"></span>
+                    </footer>
+                </article>
+
+                <article class="document-page" id="attachment-appendix" aria-label="NCR attachment appendix" hidden>
+                    <header class="document-continuation">
+                        <span>Attachment appendix</span>
+                        <span id="attachment-appendix-ncr">NCR</span>
+                    </header>
+
+                    <section class="inspect-section" aria-labelledby="attachment-appendix-title">
+                        <h2 id="attachment-appendix-title">Attached files</h2>
+                        <div id="attachment-appendix-body" class="attachment-appendix-body"></div>
+                    </section>
+
+                    <footer class="document-page-footer">
+                        <span class="document-footer-doc"></span>
+                        <span class="document-footer-page" data-page="3"></span>
+                    </footer>
+                </article>
+            </div>
+
+            <dialog class="attachment-preview-dialog" id="attachment-preview-dialog" aria-labelledby="attachment-preview-title">
+                <div class="attachment-preview-bar">
+                    <h2 id="attachment-preview-title">Attachment preview</h2>
+                    <button type="button" class="icon-button" id="attachment-preview-close" aria-label="Close preview">
+                        <svg class="icon" aria-hidden="true"><use href="images/icons.svg#i-close"></use></svg>
+                    </button>
+                </div>
+                <div class="attachment-preview-body">
+                    <img id="attachment-preview-image" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="">
+                </div>
+            </dialog>
+        </main>
+
+        <div class="inspect-print-bar" id="inspectPrintBar">
+            <div class="inspect-print-bar-copy">
+                <strong id="inspectPrintTitle">NCR document</strong>
+                <span>Use “Save as PDF” in the print dialog.</span>
+            </div>
+            <button type="button" class="btn btn-primary" id="inspectPrintButton" disabled>
+                <svg class="icon" aria-hidden="true"><use href="images/icons.svg#i-printer"></use></svg>
+                Print / Save PDF
+            </button>
+        </div>
+
+        <footer class="site-footer">
+            <p>&copy; 2026 Crossfire NCR by A4R Visuals</p>
+        </footer>
+    </div>
+</body>
+</html>

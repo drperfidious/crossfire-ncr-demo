@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles/style.css">
+    <script type="module" src="controllers/registerSetupPageController.js"></script>
+    <title>Set Up Your Account | Crossfire</title>
+</head>
+<body>
+    <header>
+        <img src="images/Crossfire_Logo_no_bkgd.png" alt="Crossfire Logo" height="32">
+    </header>
+    <main>
+      <section class="login-card">
+        <h2>Set Up Your Account</h2>
+        <p>Complete your account using the registration code your administrator provided.
+           The information below was set up for you — just finish your credentials.</p>
+
+        <div class="account-readonly" id="setup-summary" aria-live="polite">
+          <div><span>Employee ID</span><strong id="setup-employee-id">—</strong></div>
+          <div><span>Name</span><strong id="setup-name">—</strong></div>
+          <div><span>Department</span><strong id="setup-department">—</strong></div>
+          <div><span>Account role</span><strong id="setup-role">—</strong></div>
+        </div>
+
+        <form id="setup-form">
+          <label for="username">Username:</label>
+          <input
+            type="text"
+            id="username"
+            name="username"
+            autocomplete="username"
+            spellcheck="false"
+          >
+
+          <label for="email">Email:</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            autocomplete="email"
+            maxlength="120"
+            required
+          >
+
+          <label for="password">Password:</label>
+          <input
+            type="password"
+            id="password"
+            name="password"
+            minlength="8"
+            maxlength="55"
+            autocomplete="new-password"
+          >
+
+          <label for="confirm-password">Confirm password:</label>
+          <input
+            type="password"
+            id="confirm-password"
+            name="confirmPassword"
+            autocomplete="new-password"
+          >
+
+          <div class="login-error" id="setup-error" role="alert"></div>
+
+          <button type="submit" id="complete">Create account</button>
+        </form>
+        <p class="register-back"><a href="register.html">Back to registration</a></p>
+      </section>
+    </main>
+    <footer>&copy; 2026 Crossfire NCR by A4R Visuals</footer>
+  </body>
+</html>

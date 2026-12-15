@@ -1,0 +1,340 @@
+{
+  "notification": [
+    {
+      "notificationId": "5c8c5c55-d962-4b5c-8f47-d7f9368cb756",
+      "ncrNumber": "2025-001",
+      "stage": "VERIFICATION",
+      "event": "STAGE_CHANGED",
+      "message": "NCR 2025-001 completed verification and was ready for Quality closure.",
+      "recipients": [
+        "qalead"
+      ],
+      "createdAt": "2026-11-16T16:00:00.000Z",
+      "dedupeKey": "STAGE_CHANGED:2025-001:VERIFICATION:3",
+      "readBy": [
+        "qalead"
+      ]
+    },
+    {
+      "notificationId": "4a0b94ea-f133-412f-a2f8-b1908cf54be8",
+      "ncrNumber": "2025-002",
+      "stage": "VERIFICATION",
+      "event": "STAGE_CHANGED",
+      "message": "NCR 2025-002 completed verification and was ready for Quality closure.",
+      "recipients": [
+        "qalead"
+      ],
+      "createdAt": "2026-11-16T16:00:00.000Z",
+      "dedupeKey": "STAGE_CHANGED:2025-002:VERIFICATION:3",
+      "readBy": [
+        "qalead"
+      ]
+    },
+    {
+      "notificationId": "6762d265-cd16-4479-899c-b607217218e7",
+      "ncrNumber": "2025-003",
+      "stage": "VERIFICATION",
+      "event": "STAGE_CHANGED",
+      "message": "NCR 2025-003 completed verification and was ready for Quality closure.",
+      "recipients": [
+        "qalead"
+      ],
+      "createdAt": "2026-11-18T16:00:00.000Z",
+      "dedupeKey": "STAGE_CHANGED:2025-003:VERIFICATION:3",
+      "readBy": [
+        "qalead"
+      ]
+    },
+    {
+      "notificationId": "3fc755bd-b375-4b51-a16d-8be5f27a5d54",
+      "ncrNumber": "2026-001",
+      "stage": "VERIFICATION",
+      "event": "STAGE_CHANGED",
+      "message": "NCR 2026-001 completed rework and is waiting for Quality closure.",
+      "recipients": [
+        "qalead"
+      ],
+      "createdAt": "2026-12-12T16:00:00.000Z",
+      "dedupeKey": "STAGE_CHANGED:2026-001:VERIFICATION:3",
+      "readBy": [
+        "qalead"
+      ]
+    },
+    {
+      "notificationId": "8cf65e8e-581c-4ee2-a704-64395278ed07",
+      "ncrNumber": "2026-002",
+      "stage": "REWORK_EXECUTION",
+      "event": "STAGE_CHANGED",
+      "message": "NCR 2026-002 has moved to Purchasing / Operations and is waiting for Quality verification.",
+      "recipients": [
+        "qalead"
+      ],
+      "createdAt": "2026-12-12T16:00:00.000Z",
+      "dedupeKey": "STAGE_CHANGED:2026-002:REWORK_EXECUTION:2",
+      "readBy": [
+        "qalead"
+      ]
+    },
+    {
+      "notificationId": "9fbf1ce5-e4e8-4b5d-a6b8-3724c80712d4",
+      "ncrNumber": "2026-003",
+      "stage": "IDENTIFIED",
+      "event": "STAGE_CHANGED",
+      "message": "NCR 2026-003 was created and is waiting for Engineering Review.",
+      "recipients": [
+        "englead"
+      ],
+      "createdAt": "2026-12-12T13:02:00.000Z",
+      "dedupeKey": "STAGE_CHANGED:2026-003:IDENTIFIED:0",
+      "readBy": [
+        "englead"
+      ]
+    },
+    {
+      "notificationId": "e2a81e90-f1a9-46c1-a808-985b60ce0acf",
+      "ncrNumber": "2026-005",
+      "stage": "ENG_REVIEW",
+      "event": "STAGE_CHANGED",
+      "message": "NCR 2026-005 has moved to Engineering Review and is waiting for Purchasing / Operations.",
+      "recipients": [
+        "buyer",
+        "opmgr"
+      ],
+      "createdAt": "2026-12-12T16:00:00.000Z",
+      "dedupeKey": "STAGE_CHANGED:2026-005:ENG_REVIEW:1",
+      "readBy": [
+        "buyer"
+      ]
+    },
+    {
+      "notificationId": "bb9979b5-7a08-4ba3-8654-c4235d4b858b",
+      "ncrNumber": "2026-004",
+      "stage": "EXECUTION",
+      "event": "STAGE_CHANGED",
+      "message": "NCR 2026-004 has moved to Purchasing / Operations and is waiting for Quality verification.",
+      "recipients": [
+        "qalead"
+      ],
+      "createdAt": "2026-12-12T16:00:00.000Z",
+      "dedupeKey": "STAGE_CHANGED:2026-004:EXECUTION:2",
+      "readBy": [
+        "qalead"
+      ]
+    },
+    {
+      "notificationId": "e61ab321-6943-4317-bff7-efc170545cd1",
+      "ncrNumber": "2026-007",
+      "stage": "IDENTIFIED",
+      "event": "STAGE_CHANGED",
+      "message": "NCR 2026-007 was created and is waiting for Engineering Review.",
+      "recipients": [
+        "englead"
+      ],
+      "createdAt": "2026-12-13T13:02:00.000Z",
+      "dedupeKey": "STAGE_CHANGED:2026-007:IDENTIFIED:0",
+      "readBy": [
+        "englead"
+      ]
+    },
+    {
+      "notificationId": "0eb63d48-dcbe-418d-a8a5-56d6744c84eb",
+      "ncrNumber": "2026-008",
+      "stage": "ENG_REVIEW",
+      "event": "STAGE_CHANGED",
+      "message": "NCR 2026-008 has moved to Engineering Review and is waiting for Purchasing / Operations.",
+      "recipients": [
+        "buyer",
+        "opmgr"
+      ],
+      "createdAt": "2026-12-13T16:00:00.000Z",
+      "dedupeKey": "STAGE_CHANGED:2026-008:ENG_REVIEW:1",
+      "readBy": [
+        "buyer",
+        "opmgr"
+      ]
+    },
+    {
+      "notificationId": "28968e58-1cb2-47d2-8f96-9228efae8667",
+      "ncrNumber": "2026-006",
+      "stage": "VERIFICATION",
+      "event": "STAGE_CHANGED",
+      "message": "NCR 2026-006 completed rework and is waiting for Quality closure.",
+      "recipients": [
+        "qalead"
+      ],
+      "createdAt": "2026-12-13T16:00:00.000Z",
+      "dedupeKey": "STAGE_CHANGED:2026-006:VERIFICATION:3",
+      "readBy": []
+    },
+    {
+      "notificationId": "359afea2-8441-4910-acee-b3eb42ee380f",
+      "ncrNumber": "2026-010",
+      "stage": "IDENTIFIED",
+      "event": "STAGE_CHANGED",
+      "message": "NCR 2026-010 was created and is waiting for Engineering Review.",
+      "recipients": [
+        "englead"
+      ],
+      "createdAt": "2026-12-13T13:02:00.000Z",
+      "dedupeKey": "STAGE_CHANGED:2026-010:IDENTIFIED:0",
+      "readBy": []
+    },
+    {
+      "notificationId": "0e6045a1-3dc3-4bf1-974c-4086cbb9a5e6",
+      "ncrNumber": "2026-009",
+      "stage": "EXECUTION",
+      "event": "STAGE_CHANGED",
+      "message": "NCR 2026-009 has moved to Purchasing / Operations and is waiting for Quality verification.",
+      "recipients": [
+        "qalead"
+      ],
+      "createdAt": "2026-12-13T16:00:00.000Z",
+      "dedupeKey": "STAGE_CHANGED:2026-009:EXECUTION:2",
+      "readBy": []
+    },
+    {
+      "notificationId": "ee716236-c0b7-424f-a72d-77b1ddb06c76",
+      "ncrNumber": "2026-011",
+      "stage": "IDENTIFIED",
+      "event": "STAGE_CHANGED",
+      "message": "NCR 2026-011 was created and is waiting for Engineering Review.",
+      "recipients": [
+        "englead"
+      ],
+      "createdAt": "2026-12-13T13:02:00.000Z",
+      "dedupeKey": "STAGE_CHANGED:2026-011:IDENTIFIED:0",
+      "readBy": []
+    },
+    {
+      "notificationId": "79c3e0f0-30fe-4f9f-be45-a5a8b0344ff6",
+      "ncrNumber": "2026-013",
+      "stage": "IDENTIFIED",
+      "event": "STAGE_CHANGED",
+      "message": "NCR 2026-013 was created and is waiting for Engineering Review.",
+      "recipients": [
+        "englead"
+      ],
+      "createdAt": "2026-12-13T13:02:00.000Z",
+      "dedupeKey": "STAGE_CHANGED:2026-013:IDENTIFIED:0",
+      "readBy": []
+    },
+    {
+      "notificationId": "902d8a9a-4aa3-4094-8541-6e94c8563c42",
+      "ncrNumber": "2026-012",
+      "stage": "ENG_REVIEW",
+      "event": "STAGE_CHANGED",
+      "message": "NCR 2026-012 has moved to Engineering Review and is waiting for Purchasing / Operations.",
+      "recipients": [
+        "buyer",
+        "opmgr"
+      ],
+      "createdAt": "2026-12-13T16:00:00.000Z",
+      "dedupeKey": "STAGE_CHANGED:2026-012:ENG_REVIEW:1",
+      "readBy": []
+    },
+    {
+      "notificationId": "c1a66c64-5544-48df-91f0-2e5099ac1f9a",
+      "ncrNumber": "2026-014",
+      "stage": "IDENTIFIED",
+      "event": "STAGE_CHANGED",
+      "message": "NCR 2026-014 was created and is waiting for Engineering Review.",
+      "recipients": [
+        "englead"
+      ],
+      "createdAt": "2026-12-13T13:02:00.000Z",
+      "dedupeKey": "STAGE_CHANGED:2026-014:IDENTIFIED:0",
+      "readBy": []
+    },
+    {
+      "notificationId": "5b5977aa-ef8e-4942-9153-a84da515e70c",
+      "ncrNumber": "2026-015",
+      "stage": "IDENTIFIED",
+      "event": "STAGE_CHANGED",
+      "message": "NCR 2026-015 was created and is waiting for Engineering Review.",
+      "recipients": [
+        "englead"
+      ],
+      "createdAt": "2026-12-13T13:02:00.000Z",
+      "dedupeKey": "STAGE_CHANGED:2026-015:IDENTIFIED:0",
+      "readBy": []
+    },
+    {
+      "notificationId": "ea8f7a87-df67-499e-bf49-720ef4ab1137",
+      "ncrNumber": "2026-016",
+      "stage": "IDENTIFIED",
+      "event": "STAGE_CHANGED",
+      "message": "NCR 2026-016 was created and is waiting for Engineering Review.",
+      "recipients": [
+        "englead"
+      ],
+      "createdAt": "2026-12-14T13:02:00.000Z",
+      "dedupeKey": "STAGE_CHANGED:2026-016:IDENTIFIED:0",
+      "readBy": []
+    },
+    {
+      "notificationId": "6185beaa-7287-4428-a577-8a8b7a98bb7e",
+      "ncrNumber": "2026-017",
+      "stage": "IDENTIFIED",
+      "event": "STAGE_CHANGED",
+      "message": "NCR 2026-017 was created and is waiting for Engineering Review.",
+      "recipients": [
+        "englead"
+      ],
+      "createdAt": "2026-12-14T13:02:00.000Z",
+      "dedupeKey": "STAGE_CHANGED:2026-017:IDENTIFIED:0",
+      "readBy": []
+    },
+    {
+      "notificationId": "96a17c47-a1fa-454c-9b86-546b86ce4275",
+      "ncrNumber": "2026-018",
+      "stage": "IDENTIFIED",
+      "event": "STAGE_CHANGED",
+      "message": "NCR 2026-018 was created and is waiting for Engineering Review.",
+      "recipients": [
+        "englead"
+      ],
+      "createdAt": "2026-12-14T13:02:00.000Z",
+      "dedupeKey": "STAGE_CHANGED:2026-018:IDENTIFIED:0",
+      "readBy": []
+    },
+    {
+      "notificationId": "91d6cdc1-9560-4bbd-bec8-9df413a5ae7e",
+      "ncrNumber": "2026-019",
+      "stage": "IDENTIFIED",
+      "event": "STAGE_CHANGED",
+      "message": "NCR 2026-019 was created and is waiting for Engineering Review.",
+      "recipients": [
+        "englead"
+      ],
+      "createdAt": "2026-12-14T13:02:00.000Z",
+      "dedupeKey": "STAGE_CHANGED:2026-019:IDENTIFIED:0",
+      "readBy": []
+    },
+    {
+      "notificationId": "98b2927e-c5c6-4ddf-803b-ce9df8c70f76",
+      "ncrNumber": "2026-020",
+      "stage": "IDENTIFIED",
+      "event": "STAGE_CHANGED",
+      "message": "NCR 2026-020 was created and is waiting for Engineering Review.",
+      "recipients": [
+        "englead"
+      ],
+      "createdAt": "2026-12-14T13:02:00.000Z",
+      "dedupeKey": "STAGE_CHANGED:2026-020:IDENTIFIED:0",
+      "readBy": []
+    },
+    {
+      "notificationId": "d9fc2420-baa9-4bb2-b1a0-eb055dcb4a8f",
+      "ncrNumber": "2026-021",
+      "stage": "IDENTIFIED",
+      "event": "STAGE_CHANGED",
+      "message": "NCR 2026-021 was created and is waiting for Engineering Review.",
+      "recipients": [
+        "englead"
+      ],
+      "createdAt": "2026-12-14T13:02:00.000Z",
+      "dedupeKey": "STAGE_CHANGED:2026-021:IDENTIFIED:0",
+      "readBy": []
+    }
+  ]
+}

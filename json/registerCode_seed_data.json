@@ -1,0 +1,6 @@
+{
+  "registrationCode": [
+    { "code": "QATEST01", "employeeId": "2", "role": "EMPLOYEE" },
+    { "code": "ADMTEST1", "employeeId": "1", "role": "ADMIN" }
+  ]
+}

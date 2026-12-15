@@ -1,0 +1,57 @@
+{
+  "draft": [
+    {
+      "draftId": "draft-seed-2026-003",
+      "kind": "STAGE_ACTION",
+      "ncrNumber": "2026-003",
+      "currentStage": "IDENTIFIED",
+      "employees": [6],
+      "createdBy": "qalead",
+      "creatorDepartment": "QUALITY",
+      "createdAt": "2026-12-11T08:55:00.000Z",
+      "savedAt": "2026-12-11T09:14:00.000Z",
+      "disposition": "REPAIR",
+      "notifyCustomer": false,
+      "nextStep": "Quarantine remaining stock; inspect the incoming lot for the out-of-tolerance hole pattern before releasing any units."
+    },
+    {
+      "draftId": "draft-seed-2026-005",
+      "kind": "STAGE_ACTION",
+      "ncrNumber": "2026-005",
+      "currentStage": "ENG_REVIEW",
+      "employees": [6, 2],
+      "createdBy": "qalead",
+      "creatorDepartment": "QUALITY",
+      "createdAt": "2026-12-10T13:00:00.000Z",
+      "savedAt": "2026-12-14T14:40:00.000Z",
+      "decision": "REWORK_IN_HOUSE",
+      "carRaised": false,
+      "operationsNotes": "Paint vendor to submit a corrective action report; rework is pending the supplier response."
+    },
+    {
+      "draftId": "draft-seed-2026-002",
+      "kind": "STAGE_ACTION",
+      "ncrNumber": "2026-002",
+      "currentStage": "EXECUTION",
+      "employees": [11, 2, 4],
+      "createdBy": "qalead",
+      "creatorDepartment": "QUALITY",
+      "createdAt": "2026-11-26T13:00:00.000Z",
+      "savedAt": "2026-12-04T11:05:00.000Z",
+      "decision": "REWORK_IN_HOUSE",
+      "operationsNotes": "Rework executed on 18 of 75 units; re-inspection scheduled before Quality verifies the result."
+    },
+    {
+      "draftId": "draft-seed-2026-001",
+      "kind": "STAGE_ACTION",
+      "ncrNumber": "2026-001",
+      "currentStage": "VERIFICATION",
+      "employees": [11, 2, 4, 6],
+      "createdBy": "qalead",
+      "creatorDepartment": "QUALITY",
+      "createdAt": "2026-11-16T13:00:00.000Z",
+      "savedAt": "2026-12-01T16:30:00.000Z",
+      "closingNotes": "Rework completed and first-article inspection passed. Awaiting final Quality sign-off to archive the record."
+    }
+  ]
+}

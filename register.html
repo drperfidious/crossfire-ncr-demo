@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles/style.css">
+    <script type="module" src="controllers/registerPageController.js"></script>
+    <title>Register | Crossfire</title>
+</head>
+<body>
+    <header>
+        <img src="images/Crossfire_Logo_no_bkgd.png" alt="Crossfire Logo" height="32">
+    </header>
+    <main>
+      <section class="login-card">
+        <h2>Register New User</h2>
+        <p>Enter the registration code provided by your supervisor or administrator. The
+           code is valid for 12 hours.</p>
+        <p class="required-note">Fields marked with <span class="required-star" aria-hidden="true">*</span><span class="sr-only">an asterisk</span> are required.</p>
+        <form id="login-form">
+          <label for="registration-code">Registration code: <span class="required-star" aria-hidden="true">*</span></label>
+          <input
+            type="text"
+            id="registration-code"
+            name="registrationCode"
+            autocomplete="off"
+            spellcheck="false"
+            autocapitalize="characters"
+            maxlength="8"
+          >
+
+          <div class="login-error" id="login-error" role="alert"></div>
+
+          <button type="submit" id="register">Register</button>
+        </form>
+        <p class="register-back"><a href="login.html">Back to sign in</a></p>
+      </section>
+    </main>
+    <footer>&copy; 2026 Crossfire NCR by A4R Visuals</footer>
+  </body>
+</html>

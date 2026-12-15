@@ -1,0 +1,108 @@
+{
+  "userAccount": [
+    {
+      "userName": "admin",
+      "userPassword": "admin",
+      "userRole": "Admin",
+      "employeeId": 1,
+      "email": "randy.duquette@crossfire.ca",
+      "notifyByEmail": true
+    },
+    {
+      "userName": "englead",
+      "userPassword": "englead12345678901",
+      "userRole": "Employee",
+      "employeeId": 2,
+      "email": "ethan.walker@crossfire.ca",
+      "notifyByEmail": false
+    },
+    {
+      "userName": "opmgr",
+      "userPassword": "opmgr12345678901",
+      "userRole": "Employee",
+      "employeeId": 3,
+      "email": "sophia.patel@crossfire.ca",
+      "notifyByEmail": true
+    },
+    {
+      "userName": "qalead",
+      "userPassword": "qalead12345678901",
+      "userRole": "Employee",
+      "employeeId": 6,
+      "email": "noah.anderson@crossfire.ca",
+      "notifyByEmail": true
+    },
+    {
+      "userName": "buyer",
+      "userPassword": "buyer12345678901",
+      "userRole": "Employee",
+      "employeeId": 4,
+      "email": "liam.thompson@crossfire.ca",
+      "notifyByEmail": false
+    },
+    {
+      "userName": "mia",
+      "userPassword": "mia12345678901",
+      "userRole": "Employee",
+      "employeeId": 7,
+      "email": "mia.foster@crossfire.ca",
+      "notifyByEmail": true
+    },
+    {
+      "userName": "benjamin",
+      "userPassword": "benjamin12345678901",
+      "userRole": "Employee",
+      "employeeId": 12,
+      "email": "benjamin.carter@crossfire.ca",
+      "notifyByEmail": true
+    },
+    {
+      "userName": "lucas",
+      "userPassword": "lucas12345678901",
+      "userRole": "Employee",
+      "employeeId": 8,
+      "email": "lucas.reed@crossfire.ca",
+      "notifyByEmail": true
+    },
+    {
+      "userName": "isabella",
+      "userPassword": "isabella12345678901",
+      "userRole": "Employee",
+      "employeeId": 23,
+      "email": "isabella.nguyen@crossfire.ca",
+      "notifyByEmail": true
+    },
+    {
+      "userName": "charlotte",
+      "userPassword": "charlotte12345678901",
+      "userRole": "Employee",
+      "employeeId": 9,
+      "email": "charlotte.bell@crossfire.ca",
+      "notifyByEmail": true
+    },
+    {
+      "userName": "william",
+      "userPassword": "william12345678901",
+      "userRole": "Employee",
+      "employeeId": 24,
+      "email": "william.foster@crossfire.ca",
+      "notifyByEmail": true
+    },
+    {
+      "userName": "amelia",
+      "userPassword": "amelia12345678901",
+      "userRole": "Employee",
+      "employeeId": 11,
+      "email": "amelia.cooper@crossfire.ca",
+      "notifyByEmail": true
+    },
+    {
+      "userName": "emily",
+      "userPassword": "emily12345678901",
+      "userRole": "Employee",
+      "employeeId": 25,
+      "email": "emily.carter@crossfire.ca",
+      "notifyByEmail": true
+    }
+  ]
+}

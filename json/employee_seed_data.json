@@ -1,0 +1,179 @@
+{
+    "employee": [
+        {
+          "id": 1,
+          "firstName": "Randy",
+          "middleName": "D.",
+          "lastName": "Duquette",
+          "department": "ADMINISTRATION"
+        },
+        {
+          "id": 2,
+          "firstName": "Ethan",
+          "middleName": null,
+          "lastName": "Walker",
+          "department": "ENGINEERING"
+        },
+        {
+          "id": 3,
+          "firstName": "Sophia",
+          "middleName": null,
+          "lastName": "Patel",
+          "department": "OPERATIONS"
+        },
+        {
+          "id": 4,
+          "firstName": "Liam",
+          "middleName": null,
+          "lastName": "Thompson",
+          "department": "PROCUREMENT"
+        },
+        {
+          "id": 5,
+          "firstName": "Ava",
+          "middleName": null,
+          "lastName": "Rodriguez",
+          "department": "ADMINISTRATION"
+        },
+        {
+          "id": 6,
+          "firstName": "Noah",
+          "middleName": null,
+          "lastName": "Anderson",
+          "department": "QUALITY"
+        },
+        {
+          "id": 7,
+          "firstName": "Mia",
+          "middleName": null,
+          "lastName": "Foster",
+          "department": "ENGINEERING"
+        },
+        {
+          "id": 8,
+          "firstName": "Lucas",
+          "middleName": null,
+          "lastName": "Reed",
+          "department": "OPERATIONS"
+        },
+        {
+          "id": 9,
+          "firstName": "Charlotte",
+          "middleName": null,
+          "lastName": "Bell",
+          "department": "PROCUREMENT"
+        },
+        {
+          "id": 10,
+          "firstName": "James",
+          "middleName": null,
+          "lastName": "Murphy",
+          "department": "ADMINISTRATION"
+        },
+        {
+          "id": 11,
+          "firstName": "Amelia",
+          "middleName": null,
+          "lastName": "Cooper",
+          "department": "QUALITY"
+        },
+        {
+          "id": 12,
+          "firstName": "Benjamin",
+          "middleName": null,
+          "lastName": "Carter",
+          "department": "ENGINEERING"
+        },
+        {
+          "id": 13,
+          "firstName": "Harper",
+          "middleName": null,
+          "lastName": "Mitchell",
+          "department": "OPERATIONS"
+        },
+        {
+          "id": 14,
+          "firstName": "Henry",
+          "middleName": null,
+          "lastName": "Brooks",
+          "department": "PROCUREMENT"
+        },
+        {
+          "id": 15,
+          "firstName": "Ella",
+          "middleName": null,
+          "lastName": "Bailey",
+          "department": "ADMINISTRATION"
+        },
+        {
+          "id": 16,
+          "firstName": "Daniel",
+          "middleName": null,
+          "lastName": "Parker",
+          "department": "QUALITY"
+        },
+        {
+          "id": 17,
+          "firstName": "Chloe",
+          "middleName": null,
+          "lastName": "Russell",
+          "department": "ENGINEERING"
+        },
+        {
+          "id": 18,
+          "firstName": "Jacob",
+          "middleName": null,
+          "lastName": "Singh",
+          "department": "OPERATIONS"
+        },
+        {
+          "id": 19,
+          "firstName": "Grace",
+          "middleName": null,
+          "lastName": "Price",
+          "department": "PROCUREMENT"
+        },
+        {
+          "id": 20,
+          "firstName": "Michael",
+          "middleName": null,
+          "lastName": "Nguyen",
+          "department": "ADMINISTRATION"
+        },
+        {
+          "id": 21,
+          "firstName": "Olivia",
+          "middleName": null,
+          "lastName": "Bennett",
+          "department": "QUALITY"
+        },
+        {
+          "id": 22,
+          "firstName": "Mason",
+          "middleName": null,
+          "lastName": "Clarke",
+          "department": "ENGINEERING"
+        },
+        {
+          "id": 23,
+          "firstName": "Isabella",
+          "middleName": null,
+          "lastName": "Nguyen",
+          "department": "OPERATIONS"
+        },
+        {
+          "id": 24,
+          "firstName": "William",
+          "middleName": null,
+          "lastName": "Foster",
+          "department": "PROCUREMENT"
+        },
+        {
+          "id": 25,
+          "firstName": "Emily",
+          "middleName": null,
+          "lastName": "Carter",
+          "department": "QUALITY"
+        }
+    ]
+}

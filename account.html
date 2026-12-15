@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Account Settings | Crossfire NCR</title>
+
+    <link rel="stylesheet" href="styles/style.css">
+    <script src="scripts/signoutDropdown.js" defer></script>
+    <script type="module" src="controllers/accountPageController.js"></script>
+</head>
+<body>
+    <a class="skip-link" href="#mainContent">Skip to main content</a>
+
+    <aside class="sidebar" id="sidebar" aria-label="Sidebar navigation">
+        <div class="brand">
+            <div class="brand-copy">
+                <span class="brand-wordmark">
+                    <img src="images/Crossfire_Logo_no_bkgd.png" alt="Crossfire">
+                </span>
+                <span class="brand-sub">NCR Management Software</span>
+            </div>
+            <button class="icon-button sidebar-close" id="sidebar-close" type="button" aria-label="Close navigation">
+                <svg class="icon" aria-hidden="true"><use href="images/icons.svg#i-close"></use></svg>
+            </button>
+        </div>
+
+        <div class="sidebar-scroll">
+            <p class="nav-label">Workspace</p>
+            <nav class="nav" aria-label="Main navigation">
+                <a class="nav-link" href="index.html" data-nav="overview">
+                    <span class="nav-icon"><svg class="icon" aria-hidden="true"><use href="images/icons.svg#i-grid"></use></svg></span>
+                    <span>Overview</span>
+                </a>
+                <a class="nav-link" href="create.html" data-nav="create">
+                    <span class="nav-icon"><svg class="icon" aria-hidden="true"><use href="images/icons.svg#i-plus"></use></svg></span>
+                    <span>Create NCR</span>
+                </a>
+                <a class="nav-link" href="view.html" data-nav="all">
+                    <span class="nav-icon"><svg class="icon" aria-hidden="true"><use href="images/icons.svg#i-list"></use></svg></span>
+                    <span>All NCRs</span>
+                    <span class="nav-badge" id="nav-active-count">0</span>
+                </a>
+                <a class="nav-link" href="archive.html" data-nav="archive">
+                    <span class="nav-icon"><svg class="icon" aria-hidden="true"><use href="images/icons.svg#i-archive"></use></svg></span>
+                    <span>Archive</span>
+                </a>
+                <a class="nav-link admin-nav-link" href="admin-registry.html" data-nav="administration" hidden>
+                    <span class="nav-icon"><svg class="icon" aria-hidden="true"><use href="images/icons.svg#i-user-check"></use></svg></span>
+                    <span>Administration</span>
+                </a>
+            </nav>
+
+            <p class="nav-label">Saved work</p>
+            <nav class="nav" aria-label="Drafts navigation">
+                <a class="nav-link" href="view.html?tab=drafts" data-nav="drafts">
+                    <span class="nav-icon"><svg class="icon" aria-hidden="true"><use href="images/icons.svg#i-file"></use></svg></span>
+                    <span>Drafts</span>
+                    <span class="nav-badge" id="nav-draft-count">0</span>
+                </a>
+            </nav>
+
+        </div>
+
+        <div class="dropdown user-card">
+            <span class="avatar" id="current-user-avatar" aria-hidden="true">NA</span>
+            <div class="user-info">
+                <a class="user-name" id="current-user-name" href="account.html" title="Account settings"><span class="sr-only">Account settings</span></a>
+                <div class="user-role" id="current-user-role"></div>
+            </div>
+            <button type="button" id="user-button" class="icon-button" aria-haspopup="true" aria-expanded="false" aria-label="Account menu">
+                <svg class="icon" aria-hidden="true"><use href="images/icons.svg#i-settings"></use></svg>
+            </button>
+            <ul class="dropdown-menu" id="user-menu" hidden>
+                <li><a href="account.html">Account settings</a></li>
+                <li><a href="login.html" id="logout">Logout</a></li>
+            </ul>
+        </div>
+    </aside>
+
+    <div class="sidebar-backdrop" id="sidebar-backdrop" aria-hidden="true"></div>
+
+    <div class="main">
+        <header class="topbar">
+            <button class="icon-button menu-button" id="menu-button" type="button" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">
+                <svg class="icon" aria-hidden="true"><use href="images/icons.svg#i-menu"></use></svg>
+            </button>
+            <div class="breadcrumb">Crossfire <span>/</span> <strong>Account settings</strong></div>
+            <div class="topbar-actions">
+                <a class="topbar-avatar" id="topbar-avatar" href="account.html" aria-label="Account settings" title="Account settings">NA</a>
+            </div>
+        </header>
+
+                <main id="mainContent" class="page">
+            <header class="page-header">
+                <div>
+                    <p class="page-eyebrow">Account</p>
+                    <h1 class="page-title">Account settings</h1>
+                    <p class="page-subtitle">Manage your profile, password, and email preferences.</p>
+                </div>
+            </header>
+
+            <p id="accountMessage" class="load-error" role="alert" hidden></p>
+
+            <div class="account-grid">
+                <section class="account-card" aria-labelledby="profile-heading">
+                    <h2 id="profile-heading">Profile</h2>
+                    <p>Update the name and email tied to your account.</p>
+                    <p class="required-note">Fields marked with <span class="required-star" aria-hidden="true">*</span><span class="sr-only">an asterisk</span> are required.</p>
+
+                    <div class="account-readonly">
+                        <div><span>Username</span><strong id="account-username">—</strong></div>
+                        <div><span>Role</span><strong id="account-role">—</strong></div>
+                        <div><span>Department</span><strong id="account-department">—</strong></div>
+                        <div><span>Employee ID</span><strong id="account-employee-id">—</strong></div>
+                    </div>
+
+                    <form id="profile-form" class="account-form" novalidate>
+                        <div class="account-field-grid">
+                            <div class="field">
+                                <label for="account-first-name">First name <span class="required-star" aria-hidden="true">*</span></label>
+                                <input type="text" id="account-first-name" name="firstName" autocomplete="given-name" required>
+                            </div>
+                            <div class="field">
+                                <label for="account-middle-name">Middle name</label>
+                                <input type="text" id="account-middle-name" name="middleName" autocomplete="additional-name">
+                            </div>
+                            <div class="field">
+                                <label for="account-last-name">Last name <span class="required-star" aria-hidden="true">*</span></label>
+                                <input type="text" id="account-last-name" name="lastName" autocomplete="family-name" required>
+                            </div>
+                            <div class="field field-full">
+                                <label for="account-email">Email <span class="required-star" aria-hidden="true">*</span></label>
+                                <input type="email" id="account-email" name="email" maxlength="120" autocomplete="email" required>
+                            </div>
+                        </div>
+                        <p class="form-message" id="profile-status" role="status" aria-live="polite"></p>
+                        <div class="account-actions">
+                            <button type="submit" class="btn btn-primary">Save profile</button>
+                        </div>
+                    </form>
+                </section>
+
+                <div class="account-side">
+                    <section class="account-card" aria-labelledby="password-heading">
+                        <h2 id="password-heading">Password</h2>
+                        <p>Update your account password. Use at least 8 characters.</p>
+                        <form id="password-form" class="account-form" novalidate>
+                            <div class="account-field-grid">
+                                <div class="field field-full">
+                                    <label for="current-password">Current password <span class="required-star" aria-hidden="true">*</span></label>
+                                    <input type="password" id="current-password" name="currentPassword" maxlength="55" autocomplete="current-password" required>
+                                </div>
+                                <div class="field">
+                                    <label for="new-password">New password <span class="required-star" aria-hidden="true">*</span></label>
+                                    <input type="password" id="new-password" name="newPassword" minlength="8" maxlength="55" autocomplete="new-password" required>
+                                </div>
+                                <div class="field">
+                                    <label for="confirm-password">Confirm new password <span class="required-star" aria-hidden="true">*</span></label>
+                                    <input type="password" id="confirm-password" name="confirmPassword" minlength="8" maxlength="55" autocomplete="new-password" required>
+                                </div>
+                            </div>
+                            <p class="form-message" id="password-status" role="status" aria-live="polite"></p>
+                            <div class="account-actions">
+                                <button type="submit" class="btn btn-primary">Update password</button>
+                            </div>
+                        </form>
+                    </section>
+
+                    <section class="account-card" aria-labelledby="notifications-heading">
+                        <h2 id="notifications-heading">Email notifications</h2>
+                        <p>Choose whether you want email updates once notifications are available.</p>
+                        <label class="switch">
+                            <input type="checkbox" id="notify-email">
+                            <span class="switch-track" aria-hidden="true"></span>
+                            <span class="switch-copy">
+                                <strong>Notify me by email</strong>
+                                <span>Email delivery is not connected yet. This preference will be used by the notification system.</span>
+                            </span>
+                        </label>
+                        <p class="form-message" id="notification-status" role="status" aria-live="polite"></p>
+                    </section>
+
+                    <section class="account-card" aria-labelledby="activity-heading">
+                        <h2 id="activity-heading">Record activity</h2>
+                        <p>Your current NCR activity.</p>
+                        <div class="account-activity">
+                            <div><strong id="account-draft-count">0</strong><span>Drafts</span></div>
+                            <div><strong id="account-created-count">0</strong><span>Created NCRs</span></div>
+                            <div><strong id="account-associated-count">0</strong><span>Associated NCRs</span></div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </main>
+
+        <footer class="site-footer">
+            <p>&copy; 2026 Crossfire NCR by A4R Visuals</p>
+        </footer>
+    </div>
+</body>
+</html>

@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All NCRs | Crossfire NCR</title>
+
+    <link rel="stylesheet" href="styles/style.css">
+    <script src="scripts/signoutDropdown.js" defer></script>
+    <script type="module" src="controllers/viewPageController.js"></script>
+</head>
+<body>
+    <a class="skip-link" href="#mainContent">Skip to main content</a>
+
+    <aside class="sidebar" id="sidebar" aria-label="Sidebar navigation">
+        <div class="brand">
+            <div class="brand-copy">
+                <span class="brand-wordmark">
+                    <img src="images/Crossfire_Logo_no_bkgd.png" alt="Crossfire">
+                </span>
+                <span class="brand-sub">NCR Management Software</span>
+            </div>
+            <button class="icon-button sidebar-close" id="sidebar-close" type="button" aria-label="Close navigation">
+                <svg class="icon" aria-hidden="true"><use href="images/icons.svg#i-close"></use></svg>
+            </button>
+        </div>
+
+        <div class="sidebar-scroll">
+            <p class="nav-label">Workspace</p>
+            <nav class="nav" aria-label="Main navigation">
+                <a class="nav-link" href="index.html" data-nav="overview">
+                    <span class="nav-icon"><svg class="icon" aria-hidden="true"><use href="images/icons.svg#i-grid"></use></svg></span>
+                    <span>Overview</span>
+                </a>
+                <a class="nav-link" href="create.html" data-nav="create">
+                    <span class="nav-icon"><svg class="icon" aria-hidden="true"><use href="images/icons.svg#i-plus"></use></svg></span>
+                    <span>Create NCR</span>
+                </a>
+                <a class="nav-link" href="view.html" data-nav="all" aria-current="page">
+                    <span class="nav-icon"><svg class="icon" aria-hidden="true"><use href="images/icons.svg#i-list"></use></svg></span>
+                    <span>All NCRs</span>
+                    <span class="nav-badge" id="nav-active-count">0</span>
+                </a>
+                <a class="nav-link" href="archive.html" data-nav="archive">
+                    <span class="nav-icon"><svg class="icon" aria-hidden="true"><use href="images/icons.svg#i-archive"></use></svg></span>
+                    <span>Archive</span>
+                </a>
+                <a class="nav-link admin-nav-link" href="admin-registry.html" data-nav="administration" hidden>
+                    <span class="nav-icon"><svg class="icon" aria-hidden="true"><use href="images/icons.svg#i-user-check"></use></svg></span>
+                    <span>Administration</span>
+                </a>
+            </nav>
+
+            <p class="nav-label">Saved work</p>
+            <nav class="nav" aria-label="Drafts navigation">
+                <a class="nav-link" href="view.html?tab=drafts" data-nav="drafts">
+                    <span class="nav-icon"><svg class="icon" aria-hidden="true"><use href="images/icons.svg#i-file"></use></svg></span>
+                    <span>Drafts</span>
+                    <span class="nav-badge" id="nav-draft-count">0</span>
+                </a>
+            </nav>
+
+            <div class="side-separator"></div>
+
+            <section class="selection" aria-labelledby="selection-heading">
+                <header class="selection-head">
+                    <h2 id="selection-heading">Selected record</h2>
+                    <button class="selection-clear" id="clear-selection" type="button" hidden>Clear</button>
+                </header>
+                <div id="selection-body" aria-live="polite"></div>
+            </section>
+        </div>
+
+        <div class="dropdown user-card">
+            <span class="avatar" id="current-user-avatar" aria-hidden="true">NA</span>
+            <div class="user-info">
+                <a class="user-name" id="current-user-name" href="account.html" title="Account settings"><span class="sr-only">Account settings</span></a>
+                <div class="user-role" id="current-user-role"></div>
+            </div>
+            <button type="button" id="user-button" class="icon-button" aria-haspopup="true" aria-expanded="false" aria-label="Account menu">
+                <svg class="icon" aria-hidden="true"><use href="images/icons.svg#i-settings"></use></svg>
+            </button>
+            <ul class="dropdown-menu" id="user-menu" hidden>
+                <li><a href="account.html">Account settings</a></li>
+                <li><a href="login.html" id="logout">Logout</a></li>
+            </ul>
+        </div>
+    </aside>
+
+    <div class="sidebar-backdrop" id="sidebar-backdrop" aria-hidden="true"></div>
+
+    <div class="main">
+        <header class="topbar">
+            <button class="icon-button menu-button" id="menu-button" type="button" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">
+                <svg class="icon" aria-hidden="true"><use href="images/icons.svg#i-menu"></use></svg>
+            </button>
+            <div class="breadcrumb">Crossfire <span>/</span> <strong>All NCRs</strong></div>
+            <div class="topbar-actions">
+                <label class="role-preview" id="preview-wrap" hidden>
+                    <span>Preview as</span>
+                    <select id="preview-department">
+                        <option value="QUALITY">Quality</option>
+                        <option value="ENGINEERING">Engineering</option>
+                        <option value="PROCUREMENT">Purchasing</option>
+                        <option value="OPERATIONS">Operations</option>
+                    </select>
+                </label>
+                <a class="topbar-avatar" id="topbar-avatar" href="account.html" aria-label="Account settings" title="Account settings">NA</a>
+            </div>
+        </header>
+
+        <main id="mainContent" class="page">
+            <header class="page-header">
+                <div>
+                    <p class="page-eyebrow">Work queue</p>
+                    <h1 class="page-title">All NCRs</h1>
+                    <p class="page-subtitle" id="page-subtitle">Every active NCR, across all stages.</p>
+                </div>
+                <a class="btn btn-new" id="newNcrLink" href="create.html">
+                    <svg class="icon" aria-hidden="true"><use href="images/icons.svg#i-plus"></use></svg>
+                    New NCR
+                </a>
+            </header>
+
+            <p class="load-error" id="load-error" role="alert" hidden></p>
+
+            <div class="overdue-banner" id="overdue-banner" role="status" hidden>
+                <span class="overdue-icon"><svg class="icon" aria-hidden="true"><use href="images/icons.svg#i-alert"></use></svg></span>
+                <p id="overdue-copy"></p>
+                <button class="btn-review" id="review-overdue" type="button">Review overdue</button>
+            </div>
+            <p class="all-clear" id="all-clear" hidden></p>
+
+            <section class="queue-card" id="queue" aria-labelledby="queue-title">
+                <header class="queue-head">
+                    <div class="queue-top">
+                        <div>
+                            <p class="section-eyebrow">Records</p>
+                            <h2 class="queue-title" id="queue-title">NCRs</h2>
+                        </div>
+                        <div class="tabs" role="tablist" aria-label="NCR views">
+                            <button class="tab" id="active-tab" type="button" role="tab" aria-selected="true" aria-controls="queue-body">
+                                Active
+                                <span class="tab-count" id="active-count">0</span>
+                            </button>
+                            <button class="tab" id="drafts-tab" type="button" role="tab" aria-selected="false" aria-controls="queue-body">
+                                Drafts
+                                <span class="tab-count" id="draft-count">0</span>
+                            </button>
+                            <button class="tab" id="closure-tab" type="button" role="tab" aria-selected="false" aria-controls="queue-body">
+                                Closure requests
+                                <span class="tab-count" id="closure-count">0</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="queue-toolbar">
+                        <label class="search-box">
+                            <span class="sr-only">Search records</span>
+                            <svg class="icon" aria-hidden="true"><use href="images/icons.svg#i-search"></use></svg>
+                            <input id="search" type="search" placeholder="Search NCRs, items, suppliers..." autocomplete="off">
+                        </label>
+
+                        <button class="chip chip-overdue" id="overdue-chip" type="button" aria-pressed="false">
+                            <svg class="icon icon-sm" aria-hidden="true"><use href="images/icons.svg#i-alert"></use></svg>
+                            Overdue
+                            <span class="chip-count" id="overdue-chip-count">0</span>
+                        </button>
+
+                        <label class="sort-control">
+                            <span>Sort</span>
+                            <select id="sort-select">
+                                <option value="number:desc">Newest first</option>
+                                <option value="number:asc">Oldest first</option>
+                                <option value="item:asc">Item A–Z</option>
+                                <option value="supplier:asc">Supplier A–Z</option>
+                                <option value="stage:asc">Stage</option>
+                                <option value="date:desc">Due date</option>
+                            </select>
+                        </label>
+                    </div>
+
+                    <div class="stage-filter-bar">
+                        <span class="filter-label" id="stage-filter-label">Current stage</span>
+                        <div class="filter-chips" id="filter-chips" role="group" aria-labelledby="stage-filter-label">
+                            <button class="chip" type="button" data-filter="all" aria-pressed="true">All stages</button>
+                            <button class="chip" type="button" data-filter="IDENTIFIED" aria-pressed="false" title="NCRs currently at the Identified stage">Identified</button>
+                            <button class="chip" type="button" data-filter="ENG_REVIEW" aria-pressed="false" title="NCRs currently at the Engineering Review stage">Engineering review</button>
+                            <button class="chip" type="button" data-filter="EXECUTION" aria-pressed="false" title="NCRs currently at the Purchasing / Operations stage">Purchasing / Ops</button>
+                            <button class="chip" type="button" data-filter="VERIFICATION" aria-pressed="false" title="NCRs currently at the Verification stage">Verification</button>
+                        </div>
+                    </div>
+
+                    <p class="filter-summary" id="filter-summary" aria-live="polite">All active NCRs</p>
+                </header>
+
+                <div class="table-wrapper">
+                    <table class="ncr-table" id="queueTable">
+                        <caption class="sr-only">NCR records and saved drafts</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col" aria-sort="descending"><button class="sort-button" type="button" data-sort="number">NCR / Draft</button></th>
+                                <th scope="col"><button class="sort-button" type="button" data-sort="item">Item</button></th>
+                                <th scope="col" class="col-supplier"><button class="sort-button" type="button" data-sort="supplier">Supplier</button></th>
+                                <th scope="col"><button class="sort-button" type="button" data-sort="stage">Stage</button></th>
+                                <th scope="col" class="col-due"><button class="sort-button" type="button" data-sort="date">Due / Saved</button></th>
+                                <th scope="col" class="col-owner">Owner</th>
+                                <th scope="col"><span class="sr-only">Select</span></th>
+                            </tr>
+                        </thead>
+                        <tbody id="queue-body"></tbody>
+                    </table>
+                </div>
+
+                <div class="pagination" id="queuePagination">
+                    <span id="queue-count">Showing 0 of 0</span>
+                    <div class="pager">
+                        <button class="pagination-btn" id="prevPageBtn" type="button">Previous</button>
+                        <span class="page-info" id="pageInfo">Page 1 of 1</span>
+                        <button class="pagination-btn" id="nextPageBtn" type="button">Next</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="site-footer">
+            <p>&copy; 2026 Crossfire NCR by A4R Visuals</p>
+        </footer>
+    </div>
+
+    <dialog id="department-dialog" class="department-dialog" aria-labelledby="department-dialog-title">
+        <form method="dialog">
+            <h2 id="department-dialog-title">Switch preview department</h2>
+            <p id="department-dialog-copy"></p>
+            <label for="department-choice">Department</label>
+            <select id="department-choice"></select>
+            <div class="dialog-actions">
+                <button type="submit" value="cancel" formnovalidate>Cancel</button>
+                <button type="submit" value="confirm">Switch and continue</button>
+            </div>
+        </form>
+    </dialog>
+</body>
+</html>
